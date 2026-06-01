@@ -1,0 +1,19 @@
+# Golden-path CI: reuses the org's shared pipeline templates.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    uses: durrello/cicd-pipeline-templates/.github/workflows/reusable-build-test.yml@main
+    with:
+      language: python
+      image-name: ${{ '${{ values.name }}' }}
+
+  security:
+    needs: build-test
+    uses: durrello/cicd-pipeline-templates/.github/workflows/reusable-security-scan.yml@main
+    with:
+      image-name: ${{ '${{ values.name }}' }}

@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-payments
+  description: Owns checkout, payments, and billing services
+spec:
+  type: team
+  profile:
+    displayName: Payments Team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-platform
+  description: Owns the internal developer platform and paved road
+spec:
+  type: team
+  profile:
+    displayName: Platform Team
+  children: []

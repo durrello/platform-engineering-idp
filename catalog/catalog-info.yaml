@@ -1,0 +1,59 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: checkout
+  description: Checkout and payments system
+spec:
+  owner: team-payments
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: checkout-api
+  description: REST API for the checkout flow
+  annotations:
+    github.com/project-slug: durrello/checkout-api
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - go
+    - api
+spec:
+  type: service
+  lifecycle: production
+  owner: team-payments
+  system: checkout
+  providesApis:
+    - checkout-api
+  dependsOn:
+    - resource:checkout-db
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: checkout-api
+  description: OpenAPI definition for the checkout service
+spec:
+  type: openapi
+  lifecycle: production
+  owner: team-payments
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Checkout API
+      version: 1.0.0
+    paths:
+      /health:
+        get:
+          responses:
+            "200":
+              description: OK
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: checkout-db
+  description: PostgreSQL database for checkout
+spec:
+  type: database
+  owner: team-payments
+  system: checkout
